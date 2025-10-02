@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прогресс-бар</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    #progress-bar {
+      width: 100%;
+      background-color: #f3f3f3;
+      border: 1px solid #ccc;
+      margin-top: 20px;
+    }
+    #progress {
+      height: 30px;
+      width: 0;
+      background-color: #4caf50;
+      text-align: center;
+      color: white;
+      line-height: 30px;
+    }
+    input {
+      padding: 5px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Гринд сезон S1</h1>
+
+  <input type="number" id="add-value" placeholder="Сколько % добавить" min="1">
+  <button onclick="addProgress()">Добавить</button>
+
+  <div id="progress-bar">
+    <div id="progress">0%</div>
+  </div>
+
+  <script>
+    const max = 100;
+    const progress = document.getElementById('progress');
+
+    // Загружаем текущее значение из localStorage или ставим 0
+    let current = parseInt(localStorage.getItem('grindProgress')) || 0;
+
+    function updateProgressBar() {
+      const percentage = (current / max) * 100;
+      progress.style.width = percentage + '%';
+      progress.textContent = Math.round(percentage) + '%';
+    }
+
+    function addProgress() {
+      const value = parseInt(document.getElementById('add-value').value) || 0;
+      current = Math.min(current + value, max);
+      localStorage.setItem('grindProgress', current); // сохраняем
+      updateProgressBar();
+    }
+
+    // Обновляем прогресс при загрузке страницы
+    updateProgressBar();
+  </script>
+</body>
+</html>
